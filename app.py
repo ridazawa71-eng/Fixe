@@ -51,7 +51,7 @@ from protobuf_decoder.protobuf_decoder import Parser
 
 def _panel_nick(uid_str):
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-    return "ASHOK" + str(uid_str)[-7:].translate(sup)
+    return "ZAWA9" + str(uid_str)[-7:].translate(sup)
 
 # === inline protobuf_patch ===
 import sys, types as _types
@@ -2359,8 +2359,8 @@ class Config:
     }
 
     BRAND = "RG"
-    PASSWORD_PREFIX = "ASHOK"
-    NICK_PREFIX = "ASHOK"
+    PASSWORD_PREFIX = "ZAWA9"
+    NICK_PREFIX = "ZAWA9"
 
 
 # Regional IP pools for authentic MajorLogin registration
@@ -2540,8 +2540,8 @@ def _save_device_entry(uid_key: str, device_id: str, client_ip: str, dev_tuple: 
         pass
 
 
-def generate_random_name(prefix: str = "ASHOK") -> str:
-    clean_pfx = (prefix or "ASHOK").strip().rstrip("_")
+def generate_random_name(prefix: str = "ZAWA9") -> str:
+    clean_pfx = (prefix or "ZAWA9").strip().rstrip("_")
     sup = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
     suffix = "".join([str(__import__("random").randint(0,9)) for _ in range(7)]).translate(sup)
     return f"{clean_pfx}{suffix}"
@@ -2950,7 +2950,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "ASHOK",
+        prefix: str = "ZAWA9",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
@@ -3188,7 +3188,7 @@ class AccountGenerator:
         cls,
         count: int = 4,
         region: str = "BD",
-        prefix: str = "ASHOK",
+        prefix: str = "ZAWA9",
         active_mode: bool = True,
         callback=None,
     ) -> List[Dict[str, Any]]:
@@ -5235,7 +5235,7 @@ async def account_loop_guest(uid: str, password: str, region_override: Optional[
 
 
 # ==================== FOUR-ACCOUNT SQUAD CREATION ====================
-async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "ASHOK", owner_username: Optional[str] = None, launch_id: Optional[str] = None):
+async def create_four_accounts(region: str, clan_id: str, count: int = 4, password_prefix: str = "ZAWA9", owner_username: Optional[str] = None, launch_id: Optional[str] = None):
     bot_state.creating = True
     bot_state.create_progress = []
     bot_state.create_meta = {
@@ -5277,7 +5277,7 @@ async def create_four_accounts(region: str, clan_id: str, count: int = 4, passwo
             lambda: AccountGenerator.generate_batch(
                 count=count,
                 region=region,
-                prefix="ASHOK",
+                prefix="ZAWA9",
                 active_mode=True,
                 callback=_prog
             )
@@ -5545,7 +5545,7 @@ async def api_create_team(request):
         if bot_state.creating:
             return aiohttp.web.json_response({"ok": False, "error": "Creation already in progress"})
         count = max(1, min(4, count))
-        asyncio.create_task(create_four_accounts(region, clan_id, count, "ASHOK"))
+        asyncio.create_task(create_four_accounts(region, clan_id, count, "ZAWA9"))
         return aiohttp.web.json_response({"ok": True, "msg": f"Creating {count} RG bots for {region}..."})
     except Exception as e:
         return aiohttp.web.json_response({"ok": False, "error": str(e)})
@@ -5784,7 +5784,7 @@ async def api_start_guild(request):
         "at": time.time()
     })
     save_users(users)
-    asyncio.create_task(create_four_accounts(region, guild_id, count, "ASHOK", owner_username=s["username"], launch_id=launch_id))
+    asyncio.create_task(create_four_accounts(region, guild_id, count, "ZAWA9", owner_username=s["username"], launch_id=launch_id))
     return aiohttp.web.json_response({"ok": True, "credits_left": u["credits"]})
 
 
